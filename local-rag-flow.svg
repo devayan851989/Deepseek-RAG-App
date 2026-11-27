@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-labelledby="title description">
+  <title id="title">How the local PDF RAG app works</title>
+  <desc id="description">A setup overview and two workflows: PDF text is extracted, split, embedded, and stored in Chroma; questions retrieve relevant text, send it with the question to DeepSeek through Ollama, and stream the answer to the user.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111c30"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#91a4c4"/>
+    </marker>
+    <marker id="arrow-cyan" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#43c6d9"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #e8eef9; }
+      .muted { fill: #a7b5ca; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 16px; }
+      .section { font-size: 19px; font-weight: 700; }
+      .step { font-size: 17px; font-weight: 700; }
+      .detail { font-size: 14px; }
+      .small { font-size: 13px; }
+      .node { fill: #18263b; stroke: #344967; stroke-width: 1.5; }
+      .pdf-node { fill: #122a3a; stroke: #267c91; stroke-width: 1.5; }
+      .rag-node { fill: #20243c; stroke: #6b67a8; stroke-width: 1.5; }
+      .arrow { stroke: #91a4c4; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .link { stroke: #43c6d9; stroke-width: 2; fill: none; stroke-dasharray: 8 7; marker-end: url(#arrow-cyan); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1040" fill="url(#background)"/>
+  <text x="70" y="72" class="title">How the Local PDF RAG App Works</text>
+  <text x="70" y="104" class="subtitle muted">Upload a document once, then ask questions grounded in its contents.</text>
+
+  <rect x="70" y="135" width="1460" height="116" rx="18" fill="#17243a" stroke="#354967" stroke-width="1.5"/>
+  <text x="98" y="169" class="section">Start the local app</text>
+  <rect x="100" y="188" width="210" height="42" rx="10" fill="#263859"/>
+  <text x="205" y="215" class="detail" text-anchor="middle" font-weight="700">run_local.ps1</text>
+  <path d="M320 209 H378" class="arrow"/>
+  <rect x="390" y="188" width="270" height="42" rx="10" fill="#263859"/>
+  <text x="525" y="215" class="detail" text-anchor="middle">Create .venv + install requirements</text>
+  <path d="M670 209 H728" class="arrow"/>
+  <rect x="740" y="188" width="280" height="42" rx="10" fill="#263859"/>
+  <text x="880" y="215" class="detail" text-anchor="middle">Download Ollama models</text>
+  <path d="M1030 209 H1088" class="arrow"/>
+  <rect x="1100" y="188" width="390" height="42" rx="10" fill="#263859"/>
+  <text x="1295" y="215" class="detail" text-anchor="middle">Streamlit opens at localhost:8501</text>
+
+  <text x="70" y="310" class="section">A. Prepare the PDF</text>
+  <text x="1530" y="310" class="small muted" text-anchor="end">Runs after you upload a PDF</text>
+
+  <rect x="70" y="337" width="250" height="145" rx="16" class="pdf-node"/>
+  <circle cx="98" cy="365" r="15" fill="#1e6b7b"/>
+  <text x="98" y="370" class="small" text-anchor="middle" font-weight="700">1</text>
+  <text x="122" y="371" class="step">Upload PDF</text>
+  <text x="92" y="412" class="detail muted">Streamlit accepts the file</text>
+  <text x="92" y="438" class="detail muted">Saved temporarily as</text>
+  <text x="92" y="460" class="detail" fill="#82deea">temp_uploaded.pdf</text>
+
+  <path d="M330 409 H365" class="arrow"/>
+  <rect x="375" y="337" width="250" height="145" rx="16" class="pdf-node"/>
+  <circle cx="403" cy="365" r="15" fill="#1e6b7b"/>
+  <text x="403" y="370" class="small" text-anchor="middle" font-weight="700">2</text>
+  <text x="427" y="371" class="step">Extract text</text>
+  <text x="397" y="418" class="detail muted">PyMuPDFLoader reads</text>
+  <text x="397" y="442" class="detail muted">the PDF into documents</text>
+
+  <path d="M635 409 H670" class="arrow"/>
+  <rect x="680" y="337" width="250" height="145" rx="16" class="pdf-node"/>
+  <circle cx="708" cy="365" r="15" fill="#1e6b7b"/>
+  <text x="708" y="370" class="small" text-anchor="middle" font-weight="700">3</text>
+  <text x="732" y="371" class="step">Split into chunks</text>
+  <text x="702" y="418" class="detail muted">500 characters each</text>
+  <text x="702" y="442" class="detail muted">100-character overlap</text>
+
+  <path d="M940 409 H975" class="arrow"/>
+  <rect x="985" y="337" width="250" height="145" rx="16" class="pdf-node"/>
+  <circle cx="1013" cy="365" r="15" fill="#1e6b7b"/>
+  <text x="1013" y="370" class="small" text-anchor="middle" font-weight="700">4</text>
+  <text x="1037" y="371" class="step">Create embeddings</text>
+  <text x="1007" y="418" class="detail muted">Ollama model:</text>
+  <text x="1007" y="442" class="detail" fill="#82deea">nomic-embed-text</text>
+
+  <path d="M1245 409 H1280" class="arrow"/>
+  <rect x="1290" y="337" width="240" height="145" rx="16" class="pdf-node"/>
+  <circle cx="1318" cy="365" r="15" fill="#1e6b7b"/>
+  <text x="1318" y="370" class="small" text-anchor="middle" font-weight="700">5</text>
+  <text x="1342" y="371" class="step">Store vectors</text>
+  <text x="1312" y="418" class="detail muted">Chroma vector database</text>
+  <text x="1312" y="442" class="detail" fill="#82deea">./chroma_db</text>
+
+  <text x="70" y="604" class="section">B. Ask a question</text>
+  <text x="1530" y="604" class="small muted" text-anchor="end">Relevant chunks are retrieved before the model answers</text>
+
+  <rect x="70" y="632" width="250" height="145" rx="16" class="rag-node"/>
+  <circle cx="98" cy="660" r="15" fill="#55518d"/>
+  <text x="98" y="665" class="small" text-anchor="middle" font-weight="700">1</text>
+  <text x="122" y="666" class="step">Ask in chat</text>
+  <text x="92" y="713" class="detail muted">Question entered in the</text>
+  <text x="92" y="737" class="detail muted">Streamlit chat box</text>
+
+  <path d="M330 704 H365" class="arrow"/>
+  <rect x="375" y="632" width="250" height="145" rx="16" class="rag-node"/>
+  <circle cx="403" cy="660" r="15" fill="#55518d"/>
+  <text x="403" y="665" class="small" text-anchor="middle" font-weight="700">2</text>
+  <text x="427" y="666" class="step">Find relevant chunks</text>
+  <text x="397" y="713" class="detail muted">Chroma retriever searches</text>
+  <text x="397" y="737" class="detail muted">the stored PDF vectors</text>
+
+  <path d="M635 704 H670" class="arrow"/>
+  <rect x="680" y="632" width="250" height="145" rx="16" class="rag-node"/>
+  <circle cx="708" cy="660" r="15" fill="#55518d"/>
+  <text x="708" y="665" class="small" text-anchor="middle" font-weight="700">3</text>
+  <text x="732" y="666" class="step">Build context</text>
+  <text x="702" y="713" class="detail muted">Combine the question</text>
+  <text x="702" y="737" class="detail muted">with retrieved PDF text</text>
+
+  <path d="M940 704 H975" class="arrow"/>
+  <rect x="985" y="632" width="250" height="145" rx="16" class="rag-node"/>
+  <circle cx="1013" cy="660" r="15" fill="#55518d"/>
+  <text x="1013" y="665" class="small" text-anchor="middle" font-weight="700">4</text>
+  <text x="1037" y="666" class="step">Generate answer</text>
+  <text x="1007" y="713" class="detail muted">Ollama model:</text>
+  <text x="1007" y="737" class="detail" fill="#c2bcff">deepseek-r1:7b</text>
+
+  <path d="M1245 704 H1280" class="arrow"/>
+  <rect x="1290" y="632" width="240" height="145" rx="16" class="rag-node"/>
+  <circle cx="1318" cy="660" r="15" fill="#55518d"/>
+  <text x="1318" y="665" class="small" text-anchor="middle" font-weight="700">5</text>
+  <text x="1342" y="666" class="step">Stream response</text>
+  <text x="1312" y="713" class="detail muted">Answer tokens appear</text>
+  <text x="1312" y="737" class="detail muted">in the chat as generated</text>
+
+  <path d="M1410 492 V555 H500 V620" class="link"/>
+  <rect x="625" y="538" width="550" height="34" rx="17" fill="#0f1b2b"/>
+  <text x="900" y="561" class="small" text-anchor="middle" fill="#82deea">Stored PDF vectors are searched when you ask a question</text>
+
+  <rect x="70" y="838" width="1460" height="128" rx="18" fill="#17243a" stroke="#354967" stroke-width="1.5"/>
+  <text x="98" y="875" class="section">What runs locally?</text>
+  <text x="98" y="908" class="detail muted">Streamlit UI: localhost:8501</text>
+  <text x="98" y="935" class="detail muted">Ollama API: localhost:11434</text>
+  <line x1="510" y1="866" x2="510" y2="940" stroke="#354967" stroke-width="1.5"/>
+  <text x="550" y="900" class="detail">Both models run through Ollama on your PC.</text>
+  <text x="550" y="929" class="detail muted">Ollama can use the NVIDIA GPU for inference when supported; check with <tspan fill="#82deea">ollama ps</tspan>.</text>
+  <text x="70" y="1008" class="small muted">RAG = Retrieval-Augmented Generation: retrieve relevant document text first, then use it to ground the answer.</text>
+</svg>

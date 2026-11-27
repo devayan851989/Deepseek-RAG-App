@@ -1,0 +1,8 @@
+chromadb
+langchain-community
+langchain-chroma
+langchain-text-splitters
+langchain-ollama
+streamlit
+pymupdf
+ollama
