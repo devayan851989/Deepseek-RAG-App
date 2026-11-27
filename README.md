@@ -1,11 +1,12 @@
 # Deploy DeepSeek Model on AWS EC2 🚀 | Build a RAG App 🤖 with LangChain & ChromaDB! 🔥
 
-### [Watch this tutorial►](https://youtu.be/YWmnD_QcZQU)
-<img src="https://github.com/Spidy20/Deepseek-RAG-App/blob/master/yt_thumb.jpg">
+<img width="975" height="776" alt="image" src="https://github.com/user-attachments/assets/e6c07610-0a98-4c83-84d9-28888db2c512" />
+
 
 - This video demonstrates how to deploy the DeepSeek model on AWS EC2 and build a RAG (Retrieval-Augmented Generation) application using LangChain & ChromaDB. You'll learn to set up an EC2 instance, configure dependencies, run the DeepSeek Ollama API, and integrate it with a Streamlit-based chat app to process and analyze PDF documents with AI-powered responses. 🚀
 ### Implementation Architecture
-<img src="https://github.com/Spidy20/Deepseek-RAG-App/blob/master/deepseek-RAG-V-1.0.png">
+![Uploading image.png…]()
+
 
 ### Used Services
 - **AWS EC2**: Responsible for managing the backend of the Document Extractor using the Boto3 SDK.
