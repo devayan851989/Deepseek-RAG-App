@@ -48,7 +48,7 @@ These instructions run both the Streamlit app and Ollama on your Windows PC. The
 If you have not downloaded the repository yet:
 
 ```powershell
-git clone https://github.com/Spidy20/Deepseek-RAG-App.git
+git clone https://github.com/devayan851989/Deepseek-RAG-App.git
 cd Deepseek-RAG-App
 ```
 
