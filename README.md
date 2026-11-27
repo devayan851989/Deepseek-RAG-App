@@ -5,7 +5,8 @@
 
 - This video demonstrates how to deploy the DeepSeek model on AWS EC2 and build a RAG (Retrieval-Augmented Generation) application using LangChain & ChromaDB. You'll learn to set up an EC2 instance, configure dependencies, run the DeepSeek Ollama API, and integrate it with a Streamlit-based chat app to process and analyze PDF documents with AI-powered responses. 🚀
 ### Implementation Architecture
-![Uploading image.png…]()
+<img width="1397" height="868" alt="image" src="https://github.com/user-attachments/assets/6f3e6cf8-3038-4761-855a-38b1c75bfa62" />
+
 
 
 ### Used Services
@@ -152,7 +153,4 @@ python3 -m pip install -r requirements.txt
 python3 -m streamlit run app.py
 ```
 
-### Give Star⭐ to this repository, and fork it to support me. 
 
-### [Buy me a Coffee☕](https://www.buymeacoffee.com/spidy20)
-### [Donate me on PayPal(It will inspire me to do more projects)](https://www.paypal.me/spidy1820)
